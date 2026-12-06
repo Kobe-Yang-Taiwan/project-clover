@@ -160,3 +160,14 @@ remain `PENDING` until real-device evidence is recorded.
   0 direct / 111 review / 229 excluded; no fabricated resolution is recorded.
 - **Pass Evidence:** `PENDING / historical FAIL preserved`.
 - **Regression Risk:** Changing to OCR/cloud can hide rather than fix ownership failure.
+
+## TC-FOUNDER-016 — Trial scoring preserves failures and separates evidence
+
+- **Related Issue:** `CLOVER-QA-009`.
+- **Given:** Observations include abandoned attempts, pending-notification-only
+  cases or redemption evidence from a different coupon.
+- **When:** Run `python -m unittest -v tool.test_score_founder_trial`.
+- **Then:** Failures stay in denominators, incomplete medians do not meet the
+  gate, and no cross-coupon record is counted as an end-to-end observation.
+- **Pass Evidence:** Offline scorer unit tests, not real coupon evidence.
+- **Regression Risk:** False Product PASS from incomplete or unrelated evidence.

@@ -148,3 +148,16 @@ gate only. Engineering acceptance never implies Founder Product acceptance.
   executable regression intent and minimal handoff context.
 - **Follow-up Action:** At every stage boundary, update the relevant canonical
   file and replace `HANDOFF.md`; never paste complete chat history into handoff.
+
+## CLOVER-QA-009 — First redemption evidence must follow the same coupon
+
+- **Problem:** The pilot requires real redemption, but the existing smoke test
+  only checks scheduled state and separate screenshots do not prove the loop.
+- **Evidence:** V7.2 slides 3–4 and 11; Build 20 Android CI Run #117.
+- **Attempted Fix:** Add offline trial scoring and define the same-coupon
+  real-device evidence chain. No app or cloud changes.
+- **Files Changed:** `tool/score_founder_trial.py`, its unit test and QA docs.
+- **Result:** Five scorer regression tests passed. Real-device evidence pending.
+- **ACCEPT / REJECT:** Accept engineering tool; Product PASS remains pending.
+- **Reason:** Synthetic input validates scoring only.
+- **Follow-up Action:** Execute `TC-FOUNDER-013` and the first real redemption flow.

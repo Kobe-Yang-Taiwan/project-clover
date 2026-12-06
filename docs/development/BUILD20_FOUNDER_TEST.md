@@ -48,3 +48,26 @@ actions ≤3; median selected-image-to-save ≤15s; no free-form typing ≥80% m
 never remove failed attempts from capture/accuracy/no-typing denominators.
 No Product PASS until Founder reports results. Next product scope is decided from
 these results; do not automatically resume full reconstruction development.
+
+## First real redemption milestone (Clover V7.2)
+
+Follow one **same real coupon** from screenshot capture through saved record after
+restart, delivered Android notification, tap to the correct offer, and successful
+redemption under the merchant's normal rules. Record the planned purchase, actual
+discount on that purchase, and any incremental spend incurred just to redeem it.
+Net savings = actual discount on planned spend − incremental redemption spend.
+Record zero or a negative value if warranted; do not treat face value as savings.
+Keep receipts and screenshots private; redact barcodes, codes and personal data
+before sharing any evidence. A synthetic test, a pending alarm, and screenshots
+from separate coupons do not establish this outcome.
+
+For offline scoring, run `python tool/score_founder_trial.py --header` to get
+the CSV headings, then `python tool/score_founder_trial.py <private-trial.csv>`.
+Use `yes`, `no`, or `unknown` for observed flags; leave actions and seconds
+blank if unobserved. Use a non-identifying attempt ID. For each of the three
+initial field flags, score against the source before correction. Mark
+`saved_reminder_usable` per the capture gate; record actual delivery separately.
+Use selected-image-to-save seconds (to abandonment for observed failed attempts)
+and observed meaningful actions. The report shows coverage and completion-only
+medians; incomplete observations do not meet the all-attempt median gate.
+The report does not validate private evidence or grant Product PASS.
