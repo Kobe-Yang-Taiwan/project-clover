@@ -65,7 +65,16 @@ void main() {
       );
       await tester.pumpAndSettle();
       final save = find.text('確認並儲存 4 筆');
-      await tester.scrollUntilVisible(save, 350);
+      await tester.scrollUntilVisible(
+        save,
+        350,
+        scrollable: find
+            .descendant(
+              of: find.byType(ListView),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
       await tester.tap(save);
       await tester.pumpAndSettle();
       expect(store.allOffers, isEmpty);
@@ -106,7 +115,16 @@ void main() {
       expect(find.text('確認多筆優惠'), findsOneWidget);
       Future<void> tapSave(String label) async {
         final button = find.text(label);
-        await tester.scrollUntilVisible(button, 350);
+        await tester.scrollUntilVisible(
+          button,
+          350,
+          scrollable: find
+              .descendant(
+                of: find.byType(ListView),
+                matching: find.byType(Scrollable),
+              )
+              .first,
+        );
         await tester.tap(button);
         await tester.pumpAndSettle();
       }
@@ -115,7 +133,16 @@ void main() {
       expect(store.allOffers, isEmpty);
       expect(find.textContaining('請確認第 2 筆'), findsOneWidget);
       final claimed = find.widgetWithText(CheckboxListTile, '第 2 筆 · 已領取');
-      await tester.scrollUntilVisible(claimed, -300);
+      await tester.scrollUntilVisible(
+        claimed,
+        -300,
+        scrollable: find
+            .descendant(
+              of: find.byType(ListView),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
       await tester.tap(claimed);
       await tester.pumpAndSettle();
       await tapSave('確認並儲存 3 筆');
