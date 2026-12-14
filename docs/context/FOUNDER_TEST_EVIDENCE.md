@@ -1,5 +1,13 @@
 # Founder test evidence
 
+## Build 20 — FamilyMart four-card list, 2026-12-14
+
+Founder screenshots show four visible coupons but a single import form, with
+status/page headers in name suggestions and multiple dates pooled together.
+There are three “立即領券” cards and one “已領取” card. The visible dates are
+claim deadlines, not verified redemption deadlines. Build 21 targets this
+layout; same-image Android OCR and batch review acceptance remain pending.
+
 Provenance: Founder-supplied `PROJECT CLOVER — IMPORT SCOPE REDUCTION VALIDATION`
 instruction, uploaded as `已貼上文字 (1)(3).txt`, plus baseline repository records.
 Reported outcomes below are not measurements from the 2026-09-05 preflight.

@@ -57,6 +57,10 @@ enum OfferVisualStatus {
 }
 
 class Offer {
+  static const claimReminderSource = '截圖匯入 · 待領取';
+
+  bool get isClaimReminder => source == claimReminderSource;
+
   const Offer({
     required this.id,
     required this.name,

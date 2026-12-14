@@ -8,6 +8,8 @@ import '../models/offer.dart';
 import '../models/offer_store.dart';
 import '../offer_reminder_service.dart';
 import 'critical_draft.dart';
+import 'coupon_list_draft.dart';
+import 'coupon_list_review.dart';
 import 'local_import_service.dart';
 
 /// Bounded, local-only Founder records. Accuracy is human-scored, never inferred
@@ -54,6 +56,7 @@ class _CriticalDraftScreenState extends State<CriticalDraftScreen> {
   final _value = TextEditingController();
   final _clock = Stopwatch()..start();
   CriticalDraft? _draft;
+  List<CouponListDraft> _batch = const [];
   DateTime? _expiration;
   Offer? _saved;
   bool _busy = false;
@@ -72,10 +75,11 @@ class _CriticalDraftScreenState extends State<CriticalDraftScreen> {
 
   Future<void> _extract() async {
     CriticalDraft draft;
+    var batch = <CouponListDraft>[];
     try {
-      draft = CriticalDraft.fromPage(
-        await widget.service.recognizeImage(widget.path),
-      );
+      final page = await widget.service.recognizeImage(widget.path);
+      batch = CouponListDraft.fromPage(page);
+      draft = CriticalDraft.fromPage(page);
     } catch (_) {
       draft = const CriticalDraft(
         name: DraftField(null, [], FieldConfidence.low),
@@ -86,6 +90,7 @@ class _CriticalDraftScreenState extends State<CriticalDraftScreen> {
     if (!mounted) return;
     setState(() {
       _draft = draft;
+      _batch = batch;
       _name.text = draft.name.value ?? '';
       _value.text = draft.value.value ?? '';
       _expiration = draft.expiration.value;
@@ -239,7 +244,7 @@ class _CriticalDraftScreenState extends State<CriticalDraftScreen> {
   @override
   void dispose() {
     // Snapshot synchronously before controllers are disposed.
-    if (!_recorded) _record(false);
+    if (!_recorded && _batch.isEmpty) _record(false);
     _name.dispose();
     _value.dispose();
     super.dispose();
@@ -247,6 +252,13 @@ class _CriticalDraftScreenState extends State<CriticalDraftScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (_batch.isNotEmpty) {
+      return CouponListReview(
+        drafts: _batch,
+        store: widget.store,
+        reminders: widget.reminders,
+      );
+    }
     final draft = _draft;
     return PopScope(
       canPop: !_busy,

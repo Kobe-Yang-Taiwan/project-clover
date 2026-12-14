@@ -1799,7 +1799,7 @@ class OfferDetailsScreen extends StatelessWidget {
               ),
               const SizedBox(height: 24),
               _DetailRow(
-                label: '到期日',
+                label: offer.isClaimReminder ? '領取期限' : '到期日',
                 value: formatTaiwanDate(offer.expiresAt),
               ),
               _DetailRow(

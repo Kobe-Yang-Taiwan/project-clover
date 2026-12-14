@@ -1,5 +1,11 @@
 # Import negative cases
 
+## NC-006 — Build 20 FamilyMart list yields one pooled draft
+
+Four visible cards enter the single-draft path, which pools full-page evidence.
+Build 21 adds isolated vertical-card draft review. Do not mark fixed until the
+original screenshot yields four correct drafts on Android.
+
 ## PX Mart
 
 Founder reports 12 products, 7 proposed regions, 0 Direct Import and 13

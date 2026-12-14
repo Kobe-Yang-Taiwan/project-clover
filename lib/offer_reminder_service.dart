@@ -149,8 +149,12 @@ class AndroidOfferReminderScheduler
 
       await _notifications.zonedSchedule(
         id: notificationIdFor(offer.id),
-        title: '優惠即將到期：${offer.name}',
-        body: '記得在期限前使用，別讓優惠悄悄溜走。',
+        title: offer.isClaimReminder
+            ? '優惠即將截止領取：${offer.name}'
+            : '優惠即將到期：${offer.name}',
+        body: offer.isClaimReminder
+            ? '請到原 App 領取，並核對領取後的使用到期日。'
+            : '記得在期限前使用，別讓優惠悄悄溜走。',
         scheduledDate: scheduledDate,
         notificationDetails: _details,
         androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
