@@ -143,7 +143,9 @@ void main() {
             )
             .first,
       );
-      await tester.tap(claimed);
+      await Scrollable.ensureVisible(tester.element(claimed), alignment: .5);
+      await tester.pumpAndSettle();
+      await tester.tap(claimed.hitTestable());
       await tester.pumpAndSettle();
       await tapSave('確認並儲存 3 筆');
       expect(store.allOffers, hasLength(3));
